@@ -21,10 +21,10 @@ function renderTeamMeta(team){
   all('[data-facebook]').forEach(e=>e.href = team.facebookUrl || '#');
 
   const contact = `<strong>${esc(team.contactName)}</strong> &mdash; ${esc(team.name)}<br>
-    <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>`;
+    <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>${team.mailingAddress?`<br>${esc(team.mailingAddress)}`:''}`;
   all('[data-contact]').forEach(e=>e.innerHTML = contact);
   all('[data-footer-contact]').forEach(e=>e.innerHTML =
-    `<a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>`);
+    `<a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>${team.mailingAddress?`<span style="display:block;margin-top:4px">${esc(team.mailingAddress)}</span>`:''}`);
 }
 
 /* ---- home: hero carousel ---- */
@@ -120,7 +120,8 @@ function renderSponsors(sponsors){
 
   const c = sponsors.checkPayment, cb = $('[data-check]');
   if(c && cb) cb.innerHTML = `
-    <p style="margin:0 0 10px"><strong>Payable to:</strong> ${esc(c.payee)}</p>
+    <p style="margin:0 0 6px"><strong>Payable to:</strong> ${esc(c.payee)}</p>
+    ${c.mailTo?`<p style="margin:0 0 10px"><strong>Mail to:</strong> ${esc(c.mailTo)}</p>`:''}
     <ul class="check-list">${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
 
   const packet = $('[data-packet]');
