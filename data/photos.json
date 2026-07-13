@@ -1,0 +1,12 @@
+{
+  "_comment": "Team photo gallery for the home page. To add your own photos: drop image files into assets/photos/, then replace the 'src' values below (and captions). Any number of photos works. Until then these show a branded placeholder.",
+  "hero": "assets/photo-placeholder.png",
+  "gallery": [
+    { "src": "assets/photo-placeholder.png", "caption": "Game day" },
+    { "src": "assets/photo-placeholder.png", "caption": "The squad" },
+    { "src": "assets/photo-placeholder.png", "caption": "On the field" },
+    { "src": "assets/photo-placeholder.png", "caption": "Tournament weekend" },
+    { "src": "assets/photo-placeholder.png", "caption": "Team huddle" },
+    { "src": "assets/photo-placeholder.png", "caption": "Champions in the making" }
+  ]
+}
