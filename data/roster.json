@@ -1,14 +1,14 @@
 [
-  { "number": "99", "first": "Colton", "last": "McAtee" },
-  { "number": "1", "first": "Archer", "last": "Chee" },
-  { "number": "14", "first": "Blake", "last": "Stuart" },
-  { "number": "5", "first": "Cooper", "last": "Mones" },
-  { "number": "42", "first": "Grey", "last": "Riddick" },
-  { "number": "23", "first": "Hunter", "last": "Weldon" },
-  { "number": "6", "first": "Isaiah", "last": "Ramos" },
-  { "number": "89", "first": "Jackson", "last": "Mathewson" },
-  { "number": "77", "first": "Jett", "last": "Gormley" },
-  { "number": "10", "first": "Mahlaki", "last": "Moseley" },
-  { "number": "45", "first": "Ryker", "last": "Daniel" },
-  { "number": "13", "first": "Walker", "last": "Livers" }
+  { "number": "99", "first": "Colton" },
+  { "number": "1", "first": "Archer" },
+  { "number": "14", "first": "Blake" },
+  { "number": "5", "first": "Cooper" },
+  { "number": "42", "first": "Grey" },
+  { "number": "23", "first": "Hunter" },
+  { "number": "6", "first": "Isaiah" },
+  { "number": "89", "first": "Jackson" },
+  { "number": "77", "first": "Jett" },
+  { "number": "10", "first": "Mahlaki" },
+  { "number": "45", "first": "Ryker" },
+  { "number": "13", "first": "Walker" }
 ]

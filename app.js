@@ -98,7 +98,7 @@ function renderRoster(roster){
   el.innerHTML = sorted.map(p=>`
     <div class="player">
       <div class="no">${esc(p.number||'')}</div>
-      <div class="nm">${esc(p.first)} ${esc(p.last)}</div>
+      <div class="nm">${esc(p.first)}</div>
     </div>`).join('');
 }
 
