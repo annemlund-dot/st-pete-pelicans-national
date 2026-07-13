@@ -318,6 +318,30 @@ tracking spreadsheet. Link that form from the Givebutter confirmation and the th
 
 ---
 
+## Update Log — 2026-07-13 (approved changes applied to the team site)
+
+Backed up first (git commit `1345de8`). Completed:
+- ✅ **5 sponsorship levels** implemented to spec (The Single → Championship Partner $5,000+)
+  with full benefit lists, on the site (`data/sponsors.json` + rendering), the **email**
+  templates, and the **packet**. Custom + in-kind added.
+- ✅ **Sponsorship packet built & hosted:** `St-Pete-Pelicans-Sponsorship-Packet.pdf`
+  (4-page branded PDF: cover, about/funds, the 5 levels, online+check payment with a
+  Givebutter **QR**, nonprofit info, contact). Site has a **Download** button (verified 200).
+- ✅ **Fake schedule/scores/news hidden** behind `team.json → seasonLive:false` (kept, not
+  deleted; flips back on when real data is entered).
+- ✅ **Check-payment path** added to the site, the packet, and the email (payee, mailing
+  address, memo, notify, logo, receipt).
+- ✅ **Givebutter setup guide** written (`GIVEBUTTER_SETUP.md`) — 5 levels as amounts +
+  fields to collect + fee/receipt settings (for you to apply in the dashboard).
+
+Still open (unchanged by this pass): deploy the site to a live URL; add the live
+website/packet URLs to the email; complete Givebutter 501(c)(3) verification + $1 receipt
+test; confirm public EIN display with Parent Booster USA; decide the org-site (Site A) fate;
+render the sponsor wall; add OG/social-share tags. The `[confirm exact payee]` note in the
+packet/check block must be verified before wide distribution.
+
+---
+
 ## Constraints Honored
 - No website was rebuilt, redesigned, or re-branded.
 - No functionality was removed; no payment settings modified.

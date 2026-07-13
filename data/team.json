@@ -1,5 +1,7 @@
 {
   "name": "St. Pete Pelicans National",
+  "seasonLive": false,
+  "_seasonLive_note": "Set this to true once your REAL schedule/scores/news are entered in data/schedule.json and data/news.json. While false, the season snapshot, Schedule & Results, and News sections are hidden (the sample data is kept, just not shown).",
   "ageGroup": "12U",
   "location": "St. Petersburg, FL",
   "season": "2026 Season",

@@ -118,16 +118,47 @@ function renderNews(news){
 
 function renderSponsors(team, sponsors){
   $('[data-tiers]').innerHTML = (sponsors.tiers||[]).map(t => `
-    <div class="tier">
+    <div class="tier${t.featured?' featured':''}">
+      ${t.featured?'<div class="tier-flag">Most Popular</div>':''}
       <div class="amt">${esc(t.amount)}</div>
       <div class="nm">${esc(t.name)}</div>
-      <div class="pk">${esc(t.perks)}</div>
+      <ul class="tier-benefits">${(t.benefits||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
     </div>`).join('');
+
+  const cn = $('[data-custom]');
+  if(cn) cn.innerHTML =
+    (sponsors.custom ? `<p><strong>Custom sponsorships:</strong> ${esc(sponsors.custom)}</p>` : '') +
+    (sponsors.inKind ? `<p><strong>In-kind contributions:</strong> ${esc(sponsors.inKind)}</p>` : '');
+
+  const c = sponsors.checkPayment, cb = $('[data-check]');
+  if(c && cb) cb.innerHTML = `
+    <p style="margin:0 0 6px"><strong>Payable to:</strong> ${esc(c.payee)}</p>
+    <p style="margin:0 0 10px"><strong>Mail to:</strong> ${esc(c.mailTo)}</p>
+    <ul class="check-list">
+      <li>${esc(c.memo)}</li>
+      <li>${esc(c.notify)}</li>
+      <li>${esc(c.logo)}</li>
+      <li>${esc(c.receipt)}</li>
+    </ul>`;
+
+  const packet = $('[data-packet]');
+  if(packet && sponsors.packetUrl) packet.setAttribute('href', sponsors.packetUrl);
+
   $('[data-taxbox]').innerHTML = `<strong style="color:var(--ink)">Tax-deductible giving:</strong>
     The St. Pete Pelicans National is a tax-exempt 501(c)(3) organization (EIN 42-3364995)
     through the group exemption of our fiscal sponsor, Parent Booster USA. To the extent
     allowed by law, your contribution may be tax-deductible, and a donation receipt will be
     provided. Please consult your tax advisor regarding your specific situation.`;
+}
+
+/* Hide season-dependent sections until real schedule/scores/news are entered.
+   Flip team.json "seasonLive" to true to reveal them (nothing is deleted). */
+function applySeasonVisibility(team){
+  if(team.seasonLive) return;
+  document.querySelectorAll('.snapshot, #schedule, #news').forEach(el => el.style.display='none');
+  document.querySelectorAll('#navlinks a[href="#schedule"], #navlinks a[href="#news"]').forEach(el => el.style.display='none');
+  const heroBtn = document.querySelector('.hero a[href="#schedule"]');
+  if(heroBtn) heroBtn.style.display='none';
 }
 
 function renderTeamMeta(team){
@@ -171,6 +202,7 @@ document.addEventListener('click', e => {
     renderTeam(team, roster);
     renderNews(news);
     renderSponsors(team, sponsors);
+    applySeasonVisibility(team);
   } catch (err) {
     console.error(err);
     document.querySelector('[data-snapshot]').innerHTML =

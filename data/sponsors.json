@@ -1,13 +1,86 @@
 {
-  "_comment": "Sponsorship tiers shown on the site. 'currentSponsors' is the list of businesses that have sponsored — add them here as they come in and they'll appear in the Our Sponsors wall.",
+  "_comment": "Sponsorship levels shown on the site AND used to keep the packet/email consistent. 'currentSponsors' is your sponsor wall — add businesses as they come in. Check-payment and custom/in-kind info also live here so there's one source of truth.",
+  "packetUrl": "St-Pete-Pelicans-Sponsorship-Packet.pdf",
   "tiers": [
-    { "name": "Community Supporter", "amount": "$100", "perks": "Website listing + social thank-you shout-out" },
-    { "name": "Single Sponsor", "amount": "$250", "perks": "Above + your logo on the team banner" },
-    { "name": "Double Sponsor", "amount": "$500", "perks": "Larger banner logo + a dedicated social feature" },
-    { "name": "Triple Sponsor", "amount": "$1,000", "perks": "Premium banner placement, social features + framed certificate" },
-    { "name": "Home Run Sponsor", "amount": "$2,500+", "perks": "Top-billed partner — premium logo everywhere, season-long recognition + custom perks" }
+    {
+      "name": "The Single",
+      "amount": "$250",
+      "benefits": [
+        "Business name on sponsor webpage",
+        "Social-media thank-you recognition",
+        "Digital sponsorship certificate",
+        "Inclusion in season-end sponsor recognition"
+      ]
+    },
+    {
+      "name": "The Double",
+      "amount": "$500",
+      "benefits": [
+        "Business logo and website link on sponsor webpage",
+        "Dedicated Facebook and Instagram thank-you",
+        "Digital sponsorship certificate",
+        "Business name on team sponsor banner",
+        "Season-end sponsor recognition"
+      ]
+    },
+    {
+      "name": "The Triple",
+      "amount": "$1,000",
+      "benefits": [
+        "Prominent logo and website link on sponsor webpage",
+        "Logo on team sponsor banner",
+        "Dedicated sponsor spotlight",
+        "Recognition in selected team updates",
+        "Framed or digital sponsorship certificate",
+        "Team photo or thank-you graphic",
+        "Season-end sponsor recognition"
+      ]
+    },
+    {
+      "name": "The Grand Slam",
+      "amount": "$2,500",
+      "featured": true,
+      "benefits": [
+        "Premium logo placement on team sponsor banner",
+        "Featured website placement",
+        "Featured sponsor spotlight",
+        "Multiple social-media acknowledgments",
+        "Recognition in selected team communications",
+        "Personalized thank-you graphic",
+        "Framed team photo or certificate",
+        "Opportunity to provide approved promotional materials",
+        "Priority season-end recognition"
+      ]
+    },
+    {
+      "name": "Championship Partner",
+      "amount": "$5,000+",
+      "benefits": [
+        "Premier banner placement",
+        "Premier website placement",
+        "Business description and website link",
+        "Recurring social-media recognition",
+        "Recognition in appropriate team communications",
+        "Personalized team thank-you",
+        "Framed team photo or certificate",
+        "Potential presenting-sponsor opportunity",
+        "Customized recognition package",
+        "Priority renewal opportunity"
+      ]
+    }
   ],
+  "custom": "Don't see the right fit? Custom sponsorships are always welcome — sponsor equipment, a tournament, or something built around your business.",
+  "inKind": "We also welcome in-kind contributions — food, printing, apparel, services, or venue support. Reach out and we'll find a fit.",
+  "checkPayment": {
+    "payee": "St. Pete Pelicans National",
+    "payeeNote": "[Confirm the exact payee name with your bank / Parent Booster USA before publishing.]",
+    "mailTo": "St. Pete Pelicans National, 6351 49th Street N, Pinellas Park, FL 33781",
+    "memo": "Write your business name and sponsorship level in the memo line.",
+    "notify": "After mailing, email stpetepelicans12@gmail.com so we can watch for it and send your receipt.",
+    "logo": "Email your logo (PNG or JPG) and website URL to stpetepelicans12@gmail.com so we can set up your recognition.",
+    "receipt": "You'll receive a donation receipt once your check is processed."
+  },
   "currentSponsors": [
-    { "name": "Your Business Here", "tier": "Home Run Sponsor", "url": "" }
+    { "name": "Your Business Here", "tier": "Championship Partner", "url": "" }
   ]
 }

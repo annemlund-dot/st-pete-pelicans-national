@@ -27,6 +27,24 @@ Everything you'll change lives in the **`data/`** folder. Open a file in any tex
 editor (even TextEdit), make your change, and save. The site updates the next time
 it loads.
 
+### Turn the season sections on when your schedule is live
+The **season snapshot, Schedule & Results, and News** sections are **hidden** right now
+(so no sample/placeholder scores are shown publicly). When your real schedule is ready:
+1. Enter your real games in `data/schedule.json` and real posts in `data/news.json`.
+2. In `data/team.json`, change `"seasonLive": false` to `"seasonLive": true`.
+Those sections (and their nav links) reappear automatically. Nothing was deleted.
+
+### Update the sponsorship packet
+The downloadable packet is `St-Pete-Pelicans-Sponsorship-Packet.pdf` (built from
+`packet-source.html`). To change it, edit `packet-source.html`, then regenerate:
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+  --print-to-pdf-no-header --virtual-time-budget=10000 \
+  --print-to-pdf="St-Pete-Pelicans-Sponsorship-Packet.pdf" \
+  "file://$PWD/packet-source.html"
+```
+The site's "Download Sponsorship Packet" button links to it automatically.
+
 ### Post a game result
 Open `data/schedule.json`, find the game, and change:
 - `"status": "upcoming"` → `"status": "final"`
