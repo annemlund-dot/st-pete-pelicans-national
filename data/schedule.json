@@ -1,0 +1,77 @@
+{
+  "_comment": "Edit this file to update the schedule. For a finished game set status to 'final' and fill in 'us' and 'them' (our score / their score). For an upcoming game set status to 'upcoming' and leave scores null. The season record, next game, and last result on the site all update automatically from this list.",
+  "games": [
+    {
+      "id": "g1",
+      "date": "2026-03-14",
+      "time": "10:00 AM",
+      "opponent": "Tampa Bay Sharks",
+      "location": "St. Petersburg, FL",
+      "homeAway": "home",
+      "tournament": "Spring Opener",
+      "status": "final",
+      "us": 9,
+      "them": 4
+    },
+    {
+      "id": "g2",
+      "date": "2026-03-21",
+      "time": "1:00 PM",
+      "opponent": "Clearwater Threat",
+      "location": "Clearwater, FL",
+      "homeAway": "away",
+      "tournament": "Spring Opener",
+      "status": "final",
+      "us": 6,
+      "them": 7
+    },
+    {
+      "id": "g3",
+      "date": "2026-04-04",
+      "time": "9:00 AM",
+      "opponent": "Sarasota Heat",
+      "location": "St. Petersburg, FL",
+      "homeAway": "home",
+      "tournament": "Bay Area Classic",
+      "status": "final",
+      "us": 11,
+      "them": 3
+    },
+    {
+      "id": "g4",
+      "date": "2026-04-04",
+      "time": "3:00 PM",
+      "opponent": "Brandon Bulls",
+      "location": "St. Petersburg, FL",
+      "homeAway": "home",
+      "tournament": "Bay Area Classic",
+      "status": "final",
+      "us": 8,
+      "them": 5
+    },
+    {
+      "id": "g5",
+      "date": "2026-05-16",
+      "time": "10:00 AM",
+      "opponent": "Pinellas Pride",
+      "location": "Pinellas Park, FL",
+      "homeAway": "away",
+      "tournament": "May Showcase",
+      "status": "upcoming",
+      "us": null,
+      "them": null
+    },
+    {
+      "id": "g6",
+      "date": "2026-05-30",
+      "time": "12:00 PM",
+      "opponent": "Gulf Coast Storm",
+      "location": "St. Petersburg, FL",
+      "homeAway": "home",
+      "tournament": "May Showcase",
+      "status": "upcoming",
+      "us": null,
+      "them": null
+    }
+  ]
+}

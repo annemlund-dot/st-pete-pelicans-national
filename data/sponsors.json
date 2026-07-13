@@ -1,0 +1,13 @@
+{
+  "_comment": "Sponsorship tiers shown on the site. 'currentSponsors' is the list of businesses that have sponsored — add them here as they come in and they'll appear in the Our Sponsors wall.",
+  "tiers": [
+    { "name": "Community Supporter", "amount": "$100", "perks": "Website listing + social thank-you shout-out" },
+    { "name": "Single Sponsor", "amount": "$250", "perks": "Above + your logo on the team banner" },
+    { "name": "Double Sponsor", "amount": "$500", "perks": "Larger banner logo + a dedicated social feature" },
+    { "name": "Triple Sponsor", "amount": "$1,000", "perks": "Premium banner placement, social features + framed certificate" },
+    { "name": "Home Run Sponsor", "amount": "$2,500+", "perks": "Top-billed partner — premium logo everywhere, season-long recognition + custom perks" }
+  ],
+  "currentSponsors": [
+    { "name": "Your Business Here", "tier": "Home Run Sponsor", "url": "" }
+  ]
+}

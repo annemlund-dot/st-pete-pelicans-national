@@ -1,0 +1,194 @@
+/* ===========================================================================
+   St. Pete Pelicans National — Team Site
+   Brand from the team flyer: cream paper, ink black, pelican-eye blue,
+   heavy condensed uppercase headlines.
+   =========================================================================== */
+
+:root {
+  --cream:#ECEAE3;
+  --paper:#F4F2EC;
+  --white:#ffffff;
+  --ink:#141414;
+  --ink-soft:#2A2A2A;
+  --muted:#5A5A5A;
+  --line:#DEDBD1;
+  --blue:#17A2DE;
+  --blue-dark:#0E7FB0;
+  --win:#1E9E63;
+  --loss:#C0392B;
+  --tie:#8A8A8A;
+  --maxw:1120px;
+  --radius:10px;
+  --shadow:0 8px 30px rgba(20,20,20,.08);
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink-soft);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+}
+img { max-width:100%; display:block; }
+a { color:var(--blue-dark); }
+
+.wrap { max-width:var(--maxw); margin:0 auto; padding:0 22px; }
+
+h1,h2,h3,.display {
+  font-family:'Anton','Oswald','Arial Narrow',Impact,sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--ink);
+  line-height:1.02;
+  margin:0;
+}
+.eyebrow {
+  font-family:'Oswald','Arial Narrow',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:600;
+  font-size:13px;
+  color:var(--blue-dark);
+}
+.section { padding:64px 0; }
+.section-title { font-size:40px; margin-bottom:6px; }
+.section-rule { width:64px; height:5px; background:var(--blue); margin:14px 0 30px; border:0; }
+.section.alt { background:var(--paper); }
+.section.ink { background:var(--ink); }
+.section.ink .section-title,
+.section.ink h3 { color:var(--white); }
+.section.ink p { color:#C9CCd1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display:inline-block; cursor:pointer; border:0; text-decoration:none;
+  font-family:'Oswald','Arial Narrow',sans-serif; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px; font-size:15px;
+  padding:14px 30px; border-radius:8px; transition:transform .12s ease, box-shadow .2s;
+}
+.btn-primary { background:var(--blue); color:#fff; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(23,162,222,.4); }
+.btn-ghost { background:transparent; color:var(--ink); border:2px solid var(--ink); }
+.btn-ghost:hover { background:var(--ink); color:#fff; }
+.btn-sm { padding:10px 20px; font-size:13px; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position:sticky; top:0; z-index:50; background:var(--ink);
+  border-bottom:3px solid var(--blue);
+}
+.nav { display:flex; align-items:center; gap:18px; height:68px; }
+.brand { display:flex; align-items:center; gap:12px; text-decoration:none; margin-right:auto; }
+.brand img { width:42px; height:42px; }
+.brand-name {
+  font-family:'Oswald','Arial Narrow',sans-serif; font-weight:700; color:#fff;
+  text-transform:uppercase; letter-spacing:1px; font-size:16px; line-height:1;
+}
+.brand-name b { color:var(--blue); font-weight:700; }
+.nav-links { display:flex; gap:22px; align-items:center; }
+.nav-links a {
+  color:#E4E4E4; text-decoration:none; font-family:'Oswald',sans-serif;
+  text-transform:uppercase; letter-spacing:1px; font-size:14px; font-weight:500;
+}
+.nav-links a:hover { color:var(--blue); }
+.nav-toggle { display:none; background:none; border:0; color:#fff; font-size:26px; cursor:pointer; }
+
+/* ---------- Hero ---------- */
+.hero { background:var(--cream); padding:56px 0 30px; text-align:center; }
+.hero img.skull { width:190px; margin:0 auto 10px; }
+.hero .campaign { margin-bottom:8px; }
+.hero h1 { font-size:clamp(44px, 8vw, 88px); }
+.hero .tagline {
+  font-family:'Oswald',sans-serif; font-weight:500; text-transform:uppercase;
+  letter-spacing:2px; color:var(--muted); font-size:15px; margin:14px 0 26px;
+}
+.hero .cta-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* ---------- Season snapshot strip ---------- */
+.snapshot { background:var(--ink); color:#fff; }
+.snapshot .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding-top:26px; padding-bottom:26px; }
+.stat { text-align:center; padding:6px; }
+.stat .k {
+  font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:2px;
+  font-size:12px; color:#9AA0A6; margin-bottom:6px;
+}
+.stat .v { font-family:'Anton',sans-serif; font-size:38px; line-height:1; color:#fff; }
+.stat .v.blue { color:var(--blue); }
+.stat .sub { font-size:13px; color:#C9CCD1; margin-top:6px; }
+.stat + .stat { border-left:1px solid #2b2b2b; }
+
+/* ---------- Schedule / results ---------- */
+.game-list { display:grid; gap:12px; }
+.game {
+  display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:16px;
+  background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 20px;
+}
+.game .date { text-align:center; }
+.game .date .mo { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:12px; letter-spacing:1px; color:var(--blue-dark); }
+.game .date .day { font-family:'Anton',sans-serif; font-size:26px; color:var(--ink); line-height:1; }
+.game .info .opp { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--ink); font-size:18px; }
+.game .info .meta { font-size:13px; color:var(--muted); }
+.game .result { text-align:right; white-space:nowrap; }
+.badge {
+  display:inline-block; font-family:'Oswald',sans-serif; font-weight:700;
+  border-radius:6px; padding:3px 10px; font-size:13px; text-transform:uppercase; letter-spacing:1px; color:#fff;
+}
+.badge.w { background:var(--win); }
+.badge.l { background:var(--loss); }
+.badge.t { background:var(--tie); }
+.score { font-family:'Anton',sans-serif; font-size:22px; color:var(--ink); margin-left:8px; }
+.game .time { font-family:'Oswald',sans-serif; color:var(--blue-dark); font-weight:600; letter-spacing:1px; text-transform:uppercase; font-size:14px; }
+.subhead { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:2px; font-size:14px; color:var(--muted); margin:26px 0 12px; font-weight:600; }
+
+/* ---------- Team / roster ---------- */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.leaders { display:grid; gap:12px; }
+.leader { display:flex; align-items:center; gap:14px; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; }
+.leader .cat { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:12px; color:var(--blue-dark); width:64px; }
+.leader .who { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; color:var(--ink); flex:1; }
+.leader .num { font-family:'Anton',sans-serif; font-size:24px; color:var(--ink); }
+.roster { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:8px; }
+.player { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:16px; text-align:center; }
+.player .no { font-family:'Anton',sans-serif; font-size:30px; color:var(--blue); line-height:1; }
+.player .nm { font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; color:var(--ink); font-size:15px; margin-top:4px; }
+.player .st { font-size:12px; color:var(--muted); margin-top:4px; }
+
+/* ---------- Sponsors ---------- */
+.tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:8px 0 26px; }
+.tier { background:var(--white); border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:var(--radius); padding:20px; }
+.tier .amt { font-family:'Anton',sans-serif; font-size:30px; color:var(--blue-dark); }
+.tier .nm { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; color:var(--ink); margin:2px 0 8px; letter-spacing:.5px; }
+.tier .pk { font-size:14px; color:var(--muted); }
+.sponsor-cta { text-align:center; background:var(--paper); border:1px dashed var(--blue); border-radius:var(--radius); padding:30px; margin-top:10px; }
+.taxbox { background:var(--paper); border-left:4px solid var(--blue); padding:14px 18px; font-size:13.5px; color:var(--muted); border-radius:6px; margin-top:22px; }
+
+/* ---------- Contact / footer ---------- */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.social-row { display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; }
+.site-footer { background:#0d0d0d; color:#9AA0A6; padding:26px 0; font-size:13px; text-align:center; }
+.site-footer a { color:var(--blue); text-decoration:none; }
+
+/* ---------- News ---------- */
+.news-list { display:grid; gap:16px; }
+.post { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; }
+.post .pdate { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:12px; color:var(--blue-dark); }
+.post h3 { font-size:22px; margin:4px 0 8px; }
+.post p { margin:0; color:var(--ink-soft); }
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .nav-links { display:none; position:absolute; top:68px; left:0; right:0; background:var(--ink); flex-direction:column; padding:14px 22px; gap:14px; border-bottom:3px solid var(--blue); }
+  .nav-links.open { display:flex; }
+  .nav-toggle { display:block; }
+  .snapshot .wrap { grid-template-columns:repeat(2,1fr); }
+  .stat + .stat { border-left:0; }
+  .two-col, .contact-grid { grid-template-columns:1fr; gap:24px; }
+  .game { grid-template-columns:56px 1fr; }
+  .game .result { grid-column:2; text-align:left; margin-top:4px; }
+  .section-title { font-size:32px; }
+}

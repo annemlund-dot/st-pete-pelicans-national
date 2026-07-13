@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. Pete Pelicans National — 12U Baseball</title>
+<meta name="description" content="Follow the St. Pete Pelicans National 12U travel baseball team — schedule, results, roster, and how to sponsor the team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/logo.png" alt="St. Pete Pelicans logo">
+      <span class="brand-name">St. Pete Pelicans <b>National</b></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">&#9776;</button>
+    <nav class="nav-links" id="navlinks">
+      <a href="#schedule">Schedule</a>
+      <a href="#team">Team</a>
+      <a href="#news">News</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#follow">Follow</a>
+      <a class="btn btn-primary btn-sm" data-sponsor-link href="#">Sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <img class="skull" src="assets/logo.png" alt="Pelican logo">
+    <div class="eyebrow campaign" data-campaign></div>
+    <h1 data-team-name>St. Pete Pelicans National</h1>
+    <div class="tagline" data-tagline></div>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-sponsor-link href="#">Sponsor the Team</a>
+      <a class="btn btn-ghost" href="#schedule">Schedule &amp; Results</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEASON SNAPSHOT ============ -->
+<section class="snapshot">
+  <div class="wrap" data-snapshot><!-- filled by app.js --></div>
+</section>
+
+<!-- ============ SCHEDULE / RESULTS ============ -->
+<section class="section" id="schedule">
+  <div class="wrap">
+    <div class="eyebrow" data-season></div>
+    <h2 class="section-title">Schedule &amp; Results</h2>
+    <hr class="section-rule">
+    <div class="subhead">Upcoming</div>
+    <div class="game-list" data-upcoming></div>
+    <div class="subhead">Results</div>
+    <div class="game-list" data-results></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section alt" id="team">
+  <div class="wrap">
+    <h2 class="section-title">Our Team</h2>
+    <hr class="section-rule">
+    <div class="two-col">
+      <div>
+        <p data-about></p>
+      </div>
+      <div>
+        <div class="subhead" style="margin-top:0">Team Leaders</div>
+        <div class="leaders" data-leaders></div>
+      </div>
+    </div>
+    <div class="subhead">Roster</div>
+    <div class="roster" data-roster></div>
+    <p style="font-size:13px;color:var(--muted)">Batting stats shown are from the most recent season on file.</p>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="section" id="news">
+  <div class="wrap">
+    <h2 class="section-title">Latest News</h2>
+    <hr class="section-rule">
+    <div class="news-list" data-news></div>
+  </div>
+</section>
+
+<!-- ============ SPONSORS ============ -->
+<section class="section alt" id="sponsors">
+  <div class="wrap">
+    <div class="eyebrow">Back the Pelicans</div>
+    <h2 class="section-title">Sponsor the Team</h2>
+    <hr class="section-rule">
+    <p style="max-width:680px">Sponsorships help cover the real costs of travel ball — tournament fees, uniforms and equipment, field time, and travel — so every kid on the roster can play regardless of what their family can afford. In return, your business gets genuine local visibility in front of hundreds of families.</p>
+    <div class="tiers" data-tiers></div>
+    <div class="sponsor-cta">
+      <h3 style="font-size:26px;margin-bottom:6px">Ready to sponsor?</h3>
+      <p style="margin:0 0 16px">Choose a level or give any amount through our secure fundraising page.</p>
+      <a class="btn btn-primary" data-sponsor-link href="#">Sponsor the Team</a>
+    </div>
+    <div class="taxbox" data-taxbox></div>
+  </div>
+</section>
+
+<!-- ============ FOLLOW / CONTACT ============ -->
+<section class="section" id="follow">
+  <div class="wrap">
+    <h2 class="section-title">Follow &amp; Contact</h2>
+    <hr class="section-rule">
+    <div class="contact-grid">
+      <div>
+        <div class="subhead" style="margin-top:0">Follow the Pelicans</div>
+        <p>Get game updates, photos, and highlights all season long.</p>
+        <div class="social-row">
+          <a class="btn btn-primary btn-sm" data-instagram href="#" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-primary btn-sm" data-facebook href="#" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <div class="subhead" style="margin-top:0">Contact</div>
+        <p data-contact></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div data-footer></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

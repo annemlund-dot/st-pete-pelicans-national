@@ -1,0 +1,23 @@
+{
+  "_comment": "Add a new entry to the TOP of this list to post an update. Keep the format the same. 'date' is YYYY-MM-DD. These show up in the Latest News section, newest first.",
+  "posts": [
+    {
+      "id": "n1",
+      "date": "2026-04-04",
+      "title": "Pelicans go 2-0 at the Bay Area Classic",
+      "body": "The bats came alive this weekend! The National squad swept pool play at the Bay Area Classic, run-ruling Sarasota 11-3 before holding off Brandon 8-5. Great team energy top to bottom of the lineup."
+    },
+    {
+      "id": "n2",
+      "date": "2026-03-14",
+      "title": "Season opener win",
+      "body": "We kicked off the 2026 season with a 9-4 win over the Tampa Bay Sharks. Solid defense and clutch two-out hitting set the tone for the spring."
+    },
+    {
+      "id": "n3",
+      "date": "2026-02-20",
+      "title": "Road to Cooperstown 2027 fundraiser is live",
+      "body": "Our team fundraiser is officially open. Every dollar helps cover tournament fees, uniforms, equipment, and travel so every kid on the roster can play. Thank you to our sponsors and families!"
+    }
+  ]
+}
