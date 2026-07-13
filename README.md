@@ -9,17 +9,30 @@ when you edit simple text files — no coding required.
 
 ```
 st-pete-pelicans-national/
-├── index.html        ← the page (don't usually need to touch)
+├── index.html        ← HOME page (team, photos, roster)
+├── sponsor.html      ← SPONSORS page (levels, payment, packet)
 ├── styles.css        ← the design (brand colors, fonts)
-├── app.js            ← the logic that fills the page from your data
-├── assets/           ← logo.png, banner.png
-└── data/             ← ★ THE FILES YOU EDIT ★
+├── app.js            ← fills both pages from your data
+├── assets/
+│   ├── logo.png, banner.png, givebutter-cover.png
+│   └── photos/          ← ★ PUT YOUR TEAM PHOTOS HERE ★
+└── data/             ← ★ THE TEXT FILES YOU EDIT ★
     ├── team.json         team name, links, contact, about text
-    ├── schedule.json     games + scores
-    ├── roster.json       players + stats
-    ├── news.json         team updates / posts
-    └── sponsors.json     sponsorship tiers + your sponsor wall
+    ├── photos.json       hero + gallery photos (see below)
+    ├── roster.json       players (home shows names only)
+    ├── sponsors.json     the 5 sponsorship levels + check-payment
+    ├── schedule.json     games + scores (hidden until seasonLive:true)
+    └── news.json         team updates (hidden until seasonLive:true)
 ```
+
+## Adding your team photos
+Right now the home page shows a branded **placeholder** ("Add your team photo"). To use
+real photos:
+1. Drop your image files into **`assets/photos/`** (JPG or PNG).
+2. Open **`data/photos.json`** and set:
+   - `"hero"` → the big hero image (e.g. `"assets/photos/team.jpg"`)
+   - each `"src"` in `"gallery"` → your photos, with a short `"caption"`.
+Add or remove gallery items freely. Landscape shots (4:3) look best.
 
 ## How to update the site (the important part)
 
