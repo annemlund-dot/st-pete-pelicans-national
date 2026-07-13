@@ -52,21 +52,32 @@
 
 <span id="top"></span>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-text">
-    <div class="wrap-inner">
+<!-- Hero carousel -->
+<section class="hero-carousel">
+  <div class="slides" data-slides></div>
+  <div class="scrim"></div>
+  <div class="hero-overlay">
+    <div class="wrap"><div class="inner">
       <div class="eyebrow" data-campaign>Road to Cooperstown 2027</div>
-      <h1 data-team-name>St. Pete Pelicans National</h1>
-      <div class="tagline" data-tagline></div>
-      <p class="blurb">12U competitive travel baseball &middot; St. Petersburg, Florida.</p>
+      <h1 data-slide-title>St. Pete Pelicans National</h1>
+      <div class="slide-text" data-slide-text>12U competitive travel baseball — St. Petersburg, FL</div>
+      <div class="tagline">12U &middot; St. Petersburg, Florida</div>
       <div class="cta-row">
-        <a class="btn btn-dark" href="#team">Meet the Team</a>
-        <a class="btn btn-primary" href="sponsor.html">Sponsor the Team</a>
+        <a class="btn btn-primary" href="#team">Meet the Team</a>
+        <a class="btn btn-light" href="sponsor.html">Sponsor the Team</a>
       </div>
-    </div>
+    </div></div>
   </div>
-  <div class="hero-media"><img data-hero src="assets/photo-placeholder.png" alt="St. Pete Pelicans National team"></div>
+  <button class="car-arrow car-prev" data-prev aria-label="Previous slide">&#8249;</button>
+  <button class="car-arrow car-next" data-next aria-label="Next slide">&#8250;</button>
+  <div class="dots" data-dots></div>
+</section>
+
+<!-- Explore cards -->
+<section class="section">
+  <div class="wrap">
+    <div class="cards3" data-explore></div>
+  </div>
 </section>
 
 <!-- Intro / who we are -->
@@ -110,6 +121,22 @@
       <div class="rule-c"></div>
     </div>
     <div class="roster" data-roster></div>
+  </div>
+</section>
+
+<!-- Get updates -->
+<section class="section ink updates">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:8px">
+      <span class="eyebrow">Stay in the Loop</span>
+      <h2 class="section-title">Get Season Updates</h2>
+      <div class="rule-c"></div>
+    </div>
+    <p>Be the first to hear about games, photos, and team news.</p>
+    <form class="signup" data-signup>
+      <input type="email" placeholder="you@email.com" aria-label="Email address" required>
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
   </div>
 </section>
 

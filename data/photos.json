@@ -1,6 +1,10 @@
 {
-  "_comment": "Team photo gallery for the home page. To add your own photos: drop image files into assets/photos/, then replace the 'src' values below (and captions). Any number of photos works. Until then these show a branded placeholder.",
-  "hero": "assets/photo-placeholder.png",
+  "_comment": "Photos for the home page. CAROUSEL = rotating hero slides. GALLERY = the photo grid lower down. To use your own photos: drop files into assets/photos/ and replace the 'src' values (and captions/titles). Any number of items works. Landscape (wide) shots look best in the carousel.",
+  "carousel": [
+    { "src": "assets/photo-placeholder.png", "title": "St. Pete Pelicans National", "text": "12U competitive travel baseball — St. Petersburg, FL" },
+    { "src": "assets/photo-placeholder.png", "title": "Developing Champions", "text": "On the field. Leaders for life." },
+    { "src": "assets/photo-placeholder.png", "title": "Road to Cooperstown 2027", "text": "Chasing something bigger than the game." }
+  ],
   "gallery": [
     { "src": "assets/photo-placeholder.png", "caption": "Game day" },
     { "src": "assets/photo-placeholder.png", "caption": "The squad" },
@@ -8,5 +12,10 @@
     { "src": "assets/photo-placeholder.png", "caption": "Tournament weekend" },
     { "src": "assets/photo-placeholder.png", "caption": "Team huddle" },
     { "src": "assets/photo-placeholder.png", "caption": "Champions in the making" }
+  ],
+  "explore": [
+    { "src": "assets/photo-placeholder.png", "label": "Meet the Team", "href": "#team" },
+    { "src": "assets/photo-placeholder.png", "label": "Photo Gallery", "href": "#photos" },
+    { "src": "assets/photo-placeholder.png", "label": "Sponsor Us", "href": "sponsor.html" }
   ]
 }

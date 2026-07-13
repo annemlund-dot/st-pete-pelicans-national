@@ -30,17 +30,70 @@ function renderTeamMeta(team){
     <span style="display:block;margin-top:4px">${esc(team.mailingAddress)}</span>`);
 }
 
-/* ---- home: hero image, gallery, roster (names only) ---- */
-function renderPhotos(photos){
-  if(!photos) return;
-  const hero = $('[data-hero]');
-  if(hero && photos.hero) hero.src = photos.hero;
-  const g = $('[data-gallery]');
-  if(g) g.innerHTML = (photos.gallery||[]).map(p=>`
+/* ---- home: hero carousel ---- */
+function renderCarousel(photos){
+  const slidesEl = $('[data-slides]'); if(!slidesEl || !photos) return;
+  const items = (photos.carousel && photos.carousel.length) ? photos.carousel
+              : [{ src: photos.hero || 'assets/photo-placeholder.png' }];
+  slidesEl.innerHTML = items.map((s,i)=>`
+    <div class="slide${i===0?' active':''}"><img src="${esc(s.src)}" alt="${esc(s.title||'St. Pete Pelicans')}"></div>`).join('');
+  const dotsEl = $('[data-dots]');
+  if(dotsEl) dotsEl.innerHTML = items.map((_,i)=>`<button class="${i===0?'active':''}" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('');
+  const slides = [...slidesEl.children];
+  const dots = dotsEl ? [...dotsEl.children] : [];
+  const titleEl = $('[data-slide-title]'), textEl = $('[data-slide-text]');
+  let idx = 0, timer;
+  function show(i){
+    idx = (i + items.length) % items.length;
+    slides.forEach((s,n)=>s.classList.toggle('active', n===idx));
+    dots.forEach((d,n)=>d.classList.toggle('active', n===idx));
+    const it = items[idx];
+    if(it.title && titleEl) titleEl.textContent = it.title;
+    if(it.text && textEl) textEl.textContent = it.text;
+  }
+  function reset(){ clearInterval(timer); timer = setInterval(()=>show(idx+1), 5500); }
+  if(items.length > 1){
+    const nx=$('[data-next]'), pv=$('[data-prev]');
+    if(nx) nx.addEventListener('click',()=>{show(idx+1);reset();});
+    if(pv) pv.addEventListener('click',()=>{show(idx-1);reset();});
+    dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.i);reset();}));
+    reset();
+  } else {
+    ['[data-prev]','[data-next]'].forEach(s=>{const e=$(s); if(e) e.style.display='none';});
+    if(dotsEl) dotsEl.style.display='none';
+  }
+  show(0);
+}
+
+/* ---- home: explore cards + gallery ---- */
+function renderExplore(photos){
+  const el = $('[data-explore]'); if(!el || !photos) return;
+  el.innerHTML = (photos.explore||[]).map(c=>`
+    <a class="feature-card" href="${esc(c.href)}">
+      <img src="${esc(c.src)}" alt="${esc(c.label)}" loading="lazy">
+      <span class="fc-label"><span>${esc(c.label)}</span><em>View &#8594;</em></span>
+    </a>`).join('');
+}
+function renderGallery(photos){
+  const g = $('[data-gallery]'); if(!g || !photos) return;
+  g.innerHTML = (photos.gallery||[]).map(p=>`
     <figure class="shot">
       <img src="${esc(p.src)}" alt="${esc(p.caption||'St. Pete Pelicans')}" loading="lazy">
       ${p.caption?`<figcaption class="cap">${esc(p.caption)}</figcaption>`:''}
     </figure>`).join('');
+}
+
+/* ---- home: newsletter signup (opens email app as a stopgap) ---- */
+function wireSignup(team){
+  const f = $('[data-signup]'); if(!f) return;
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const email = (f.querySelector('input')||{}).value || '';
+    const sub = encodeURIComponent('Add me to St. Pete Pelicans updates');
+    const body = encodeURIComponent('Please add this email to your team updates list: ' + email);
+    window.location.href = `mailto:${team.contactEmail||''}?subject=${sub}&body=${body}`;
+    f.innerHTML = '<div class="note">Thanks! Your email app will open to confirm.</div>';
+  });
 }
 function renderRoster(roster){
   const el = $('[data-roster]'); if(!el) return;
@@ -102,7 +155,10 @@ document.addEventListener('click', e=>{
       loadJSON('data/roster.json').catch(()=>[]),
       loadJSON('data/sponsors.json').catch(()=>null),
     ]);
-    renderPhotos(photos);
+    renderCarousel(photos);
+    renderExplore(photos);
+    renderGallery(photos);
+    wireSignup(team);
     if(roster) renderRoster(roster);
     if(sponsors) renderSponsors(sponsors);
   }catch(err){
