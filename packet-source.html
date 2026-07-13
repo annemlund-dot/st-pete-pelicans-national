@@ -41,13 +41,15 @@
   ul.b li::before { content:"✓"; position:absolute; left:0; color:#17A2DE; font-weight:bold; }
 
   /* Tier rows */
-  .tier { display:flex; gap:14pt; padding:9pt 0; border-bottom:1px solid #DAD7CE; }
+  .tier { display:flex; gap:14pt; padding:8pt 0; border-bottom:1px solid #DAD7CE; }
   .tier:last-child { border-bottom:0; }
   .tier .lvl { width:1.9in; flex:none; }
   .tier .amt { font-family:'Anton',sans-serif; font-size:20pt; color:#0E7FB0; line-height:1; }
   .tier .nm { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; color:#141414; font-size:11pt; }
-  .tier .ben { font-size:9pt; line-height:1.4; color:#3A3A3A; }
-  .tier.feat .nm::after { content:" ★ MOST POPULAR"; color:#17A2DE; font-size:7.5pt; letter-spacing:1px; }
+  .tier .pop { font-family:'Oswald',sans-serif; font-weight:700; color:#17A2DE; font-size:8pt; letter-spacing:1px; margin-top:3pt; }
+  .tier ul.ben { list-style:none; margin:0; padding:0; font-size:9pt; line-height:1.3; color:#3A3A3A; }
+  .tier ul.ben li { position:relative; padding:0 0 2.5pt 11pt; }
+  .tier ul.ben li::before { content:"•"; position:absolute; left:1pt; color:#17A2DE; font-weight:bold; }
   .note { background:#F4F2EC; border-left:4px solid #17A2DE; padding:9pt 12pt; font-size:9.5pt; margin-top:10pt; }
 
   /* pay + contact */
@@ -117,23 +119,63 @@
 
   <div class="tier">
     <div class="lvl"><div class="amt">$250</div><div class="nm">The Single</div></div>
-    <div class="ben">Business name on sponsor webpage &middot; Social-media thank-you &middot; Digital sponsorship certificate &middot; Inclusion in season-end sponsor recognition</div>
+    <ul class="ben">
+      <li>Business name on sponsor webpage</li>
+      <li>Social-media thank-you</li>
+      <li>Digital sponsorship certificate</li>
+      <li>Inclusion in season-end sponsor recognition</li>
+    </ul>
   </div>
   <div class="tier">
     <div class="lvl"><div class="amt">$500</div><div class="nm">The Double</div></div>
-    <div class="ben">Business logo &amp; website link on sponsor webpage &middot; Dedicated Facebook &amp; Instagram thank-you &middot; Digital certificate &middot; Business name on team sponsor banner &middot; Season-end recognition</div>
+    <ul class="ben">
+      <li>Business logo &amp; website link on sponsor webpage</li>
+      <li>Dedicated Facebook &amp; Instagram thank-you</li>
+      <li>Digital sponsorship certificate</li>
+      <li>Business name on team sponsor banner</li>
+      <li>Season-end sponsor recognition</li>
+    </ul>
   </div>
   <div class="tier">
     <div class="lvl"><div class="amt">$1,000</div><div class="nm">The Triple</div></div>
-    <div class="ben">Prominent logo &amp; website link on sponsor webpage &middot; Logo on team sponsor banner &middot; Dedicated sponsor spotlight &middot; Recognition in selected team updates &middot; Framed or digital certificate &middot; Team photo / thank-you graphic &middot; Season-end recognition</div>
+    <ul class="ben">
+      <li>Prominent logo &amp; website link on sponsor webpage</li>
+      <li>Logo on team sponsor banner</li>
+      <li>Dedicated sponsor spotlight</li>
+      <li>Recognition in selected team updates</li>
+      <li>Framed or digital sponsorship certificate</li>
+      <li>Team photo or thank-you graphic</li>
+      <li>Season-end sponsor recognition</li>
+    </ul>
   </div>
   <div class="tier feat">
-    <div class="lvl"><div class="amt">$2,500</div><div class="nm">The Grand Slam</div></div>
-    <div class="ben">Premium logo placement on team sponsor banner &middot; Featured website placement &middot; Featured sponsor spotlight &middot; Multiple social-media acknowledgments &middot; Recognition in selected team communications &middot; Personalized thank-you graphic &middot; Framed team photo or certificate &middot; Opportunity to provide approved promotional materials &middot; Priority season-end recognition</div>
+    <div class="lvl"><div class="amt">$2,500</div><div class="nm">The Grand Slam</div><div class="pop">&#9733; Most Popular</div></div>
+    <ul class="ben">
+      <li>Premium logo placement on team sponsor banner</li>
+      <li>Featured website placement</li>
+      <li>Featured sponsor spotlight</li>
+      <li>Multiple social-media acknowledgments</li>
+      <li>Recognition in selected team communications</li>
+      <li>Personalized thank-you graphic</li>
+      <li>Framed team photo or certificate</li>
+      <li>Opportunity to provide approved promotional materials</li>
+      <li>Priority season-end recognition</li>
+    </ul>
   </div>
   <div class="tier">
     <div class="lvl"><div class="amt">$5,000+</div><div class="nm">Championship Partner</div></div>
-    <div class="ben">Premier banner placement &middot; Premier website placement &middot; Business description &amp; website link &middot; Recurring social-media recognition &middot; Recognition in appropriate team communications &middot; Personalized team thank-you &middot; Framed team photo or certificate &middot; Potential presenting-sponsor opportunity &middot; Customized recognition package &middot; Priority renewal opportunity</div>
+    <ul class="ben">
+      <li>Premier banner placement</li>
+      <li>Premier website placement</li>
+      <li>Business description &amp; website link</li>
+      <li>Recurring social-media recognition</li>
+      <li>Recognition in appropriate team communications</li>
+      <li>Personalized team thank-you</li>
+      <li>Framed team photo or certificate</li>
+      <li>Potential presenting-sponsor opportunity</li>
+      <li>Customized recognition package</li>
+      <li>Priority renewal opportunity</li>
+    </ul>
   </div>
 
   <div class="note"><strong>Custom sponsorships</strong> are always welcome &mdash; sponsor
@@ -158,9 +200,8 @@
     <div class="col">
       <h3 class="mini" style="margin-top:0">Pay by Check</h3>
       <div class="card">
-        <p style="margin-bottom:5pt"><strong>Payable to:</strong> St. Pete Pelicans National
-        <span class="muted">[confirm exact payee]</span></p>
-        <p style="margin-bottom:5pt"><strong>Mail to:</strong> 6351 49th Street N, Pinellas Park, FL 33781</p>
+        <p style="margin-bottom:5pt"><strong>Payable to:</strong> Anne McAtee c/o St. Pete Pelicans National</p>
+        <p style="margin-bottom:5pt"><strong>Mail to:</strong> 4000 48th Ave S, St. Petersburg, FL 33711</p>
         <ul class="b" style="margin:0">
           <li>Write your business name &amp; sponsorship level in the memo</li>
           <li>Email stpetepelicans12@gmail.com after mailing so we can watch for it</li>
@@ -180,7 +221,7 @@
   <h3 class="mini">Questions? Let's Talk.</h3>
   <p class="contact-line"><strong>Anne McAtee</strong> &mdash; St. Pete Pelicans National<br>
   stpetepelicans12@gmail.com &nbsp;&middot;&nbsp; (612) 964-8514<br>
-  6351 49th Street N, Pinellas Park, FL 33781<br>
+  4000 48th Ave S, St. Petersburg, FL 33711<br>
   Instagram: @stpetepelicans12u &nbsp;&middot;&nbsp; Facebook: St. Pete Pelicans National</p>
 
   <div class="band">Thank you for backing our kids. &nbsp; Go <b>Pelicans</b>!</div>
