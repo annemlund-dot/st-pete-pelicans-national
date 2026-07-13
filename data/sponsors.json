@@ -73,11 +73,12 @@
   "inKind": "We also welcome in-kind contributions — food, printing, apparel, services, or venue support. Reach out and we'll find a fit.",
   "checkPayment": {
     "payee": "Anne McAtee c/o St. Pete Pelicans National",
-    "mailTo": "4000 48th Ave S, St. Petersburg, FL 33711",
-    "memo": "Write your business name and sponsorship level in the memo line.",
-    "notify": "After mailing, email stpetepelicans12@gmail.com so we can watch for it and send your receipt.",
-    "logo": "Email your logo (PNG or JPG) and website URL to stpetepelicans12@gmail.com so we can set up your recognition.",
-    "receipt": "You'll receive a donation receipt once your check is processed."
+    "steps": [
+      "Email stpetepelicans12@gmail.com and we'll send you the mailing address and confirm your sponsorship level.",
+      "Write your business name and sponsorship level in the check memo.",
+      "Send your logo (PNG or JPG) and website URL to the same address so we can set up your recognition.",
+      "You'll receive a donation receipt once your check is processed."
+    ]
   },
   "currentSponsors": [
     { "name": "Your Business Here", "tier": "Championship Partner", "url": "" }

@@ -1,21 +1,18 @@
 {
-  "_comment": "Photos for the home page. CAROUSEL = rotating hero slides. GALLERY = the photo grid lower down. To use your own photos: drop files into assets/photos/ and replace the 'src' values (and captions/titles). Any number of items works. Landscape (wide) shots look best in the carousel.",
+  "_comment": "Photos for the home page. To use your own: save image files into assets/photos/ with the exact names referenced below (or change these 'src' paths to match your filenames). If a file is missing, a placeholder shows automatically.",
   "carousel": [
-    { "src": "assets/photo-placeholder.png", "title": "St. Pete Pelicans National", "text": "12U competitive travel baseball — St. Petersburg, FL" },
-    { "src": "assets/photo-placeholder.png", "title": "Developing Champions", "text": "On the field. Leaders for life." },
-    { "src": "assets/photo-placeholder.png", "title": "Road to Cooperstown 2027", "text": "Chasing something bigger than the game." }
+    { "src": "assets/photos/champ-gold-glove.jpg", "title": "St. Pete Pelicans National", "text": "USSSA Battle for the Gold Glove — Champions" },
+    { "src": "assets/photos/turkey-slugfest.jpg", "title": "St. Pete Pelicans National", "text": "USSSA Suncoast Turkey Slugfest — Runner Up" },
+    { "src": "assets/photos/mothers-day-classic.jpg", "title": "St. Pete Pelicans National", "text": "USSSA Space Coast Mother's Day Classic — Runner Up" }
   ],
   "gallery": [
-    { "src": "assets/photo-placeholder.png", "caption": "Game day" },
-    { "src": "assets/photo-placeholder.png", "caption": "The squad" },
-    { "src": "assets/photo-placeholder.png", "caption": "On the field" },
-    { "src": "assets/photo-placeholder.png", "caption": "Tournament weekend" },
-    { "src": "assets/photo-placeholder.png", "caption": "Team huddle" },
-    { "src": "assets/photo-placeholder.png", "caption": "Champions in the making" }
+    { "src": "assets/photos/champ-gold-glove.jpg", "caption": "Battle for the Gold Glove — Champions" },
+    { "src": "assets/photos/turkey-slugfest.jpg", "caption": "Turkey Slugfest — Runner Up" },
+    { "src": "assets/photos/mothers-day-classic.jpg", "caption": "Mother's Day Classic — Runner Up" }
   ],
   "explore": [
-    { "src": "assets/photo-placeholder.png", "label": "Meet the Team", "href": "#team" },
-    { "src": "assets/photo-placeholder.png", "label": "Photo Gallery", "href": "#photos" },
-    { "src": "assets/photo-placeholder.png", "label": "Sponsor Us", "href": "sponsor.html" }
+    { "src": "assets/photos/champ-gold-glove.jpg", "label": "Meet the Team", "href": "#team" },
+    { "src": "assets/photos/turkey-slugfest.jpg", "label": "Photo Gallery", "href": "#photos" },
+    { "src": "assets/photos/mothers-day-classic.jpg", "label": "Sponsor Us", "href": "sponsor.html" }
   ]
 }

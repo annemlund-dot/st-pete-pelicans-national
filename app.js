@@ -21,13 +21,10 @@ function renderTeamMeta(team){
   all('[data-facebook]').forEach(e=>e.href = team.facebookUrl || '#');
 
   const contact = `<strong>${esc(team.contactName)}</strong> &mdash; ${esc(team.name)}<br>
-    <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a> &middot; ${esc(team.contactPhone)}<br>
-    ${esc(team.mailingAddress)}`;
+    <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>`;
   all('[data-contact]').forEach(e=>e.innerHTML = contact);
-  all('[data-footer-contact]').forEach(e=>e.innerHTML = `
-    <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>
-    <a href="tel:${esc(team.contactPhone)}">${esc(team.contactPhone)}</a>
-    <span style="display:block;margin-top:4px">${esc(team.mailingAddress)}</span>`);
+  all('[data-footer-contact]').forEach(e=>e.innerHTML =
+    `<a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>`);
 }
 
 /* ---- home: hero carousel ---- */
@@ -36,7 +33,7 @@ function renderCarousel(photos){
   const items = (photos.carousel && photos.carousel.length) ? photos.carousel
               : [{ src: photos.hero || 'assets/photo-placeholder.png' }];
   slidesEl.innerHTML = items.map((s,i)=>`
-    <div class="slide${i===0?' active':''}"><img src="${esc(s.src)}" alt="${esc(s.title||'St. Pete Pelicans')}"></div>`).join('');
+    <div class="slide${i===0?' active':''}"><img src="${esc(s.src)}" alt="${esc(s.title||'St. Pete Pelicans')}" onerror="this.onerror=null;this.src='assets/photo-placeholder.png'"></div>`).join('');
   const dotsEl = $('[data-dots]');
   if(dotsEl) dotsEl.innerHTML = items.map((_,i)=>`<button class="${i===0?'active':''}" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('');
   const slides = [...slidesEl.children];
@@ -70,7 +67,7 @@ function renderExplore(photos){
   const el = $('[data-explore]'); if(!el || !photos) return;
   el.innerHTML = (photos.explore||[]).map(c=>`
     <a class="feature-card" href="${esc(c.href)}">
-      <img src="${esc(c.src)}" alt="${esc(c.label)}" loading="lazy">
+      <img src="${esc(c.src)}" alt="${esc(c.label)}" loading="lazy" onerror="this.onerror=null;this.src='assets/photo-placeholder.png'">
       <span class="fc-label"><span>${esc(c.label)}</span><em>View &#8594;</em></span>
     </a>`).join('');
 }
@@ -78,7 +75,7 @@ function renderGallery(photos){
   const g = $('[data-gallery]'); if(!g || !photos) return;
   g.innerHTML = (photos.gallery||[]).map(p=>`
     <figure class="shot">
-      <img src="${esc(p.src)}" alt="${esc(p.caption||'St. Pete Pelicans')}" loading="lazy">
+      <img src="${esc(p.src)}" alt="${esc(p.caption||'St. Pete Pelicans')}" loading="lazy" onerror="this.onerror=null;this.src='assets/photo-placeholder.png'">
       ${p.caption?`<figcaption class="cap">${esc(p.caption)}</figcaption>`:''}
     </figure>`).join('');
 }
@@ -123,11 +120,8 @@ function renderSponsors(sponsors){
 
   const c = sponsors.checkPayment, cb = $('[data-check]');
   if(c && cb) cb.innerHTML = `
-    <p style="margin:0 0 6px"><strong>Payable to:</strong> ${esc(c.payee)}</p>
-    <p style="margin:0 0 10px"><strong>Mail to:</strong> ${esc(c.mailTo)}</p>
-    <ul class="check-list">
-      <li>${esc(c.memo)}</li><li>${esc(c.notify)}</li><li>${esc(c.logo)}</li><li>${esc(c.receipt)}</li>
-    </ul>`;
+    <p style="margin:0 0 10px"><strong>Payable to:</strong> ${esc(c.payee)}</p>
+    <ul class="check-list">${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
 
   const packet = $('[data-packet]');
   if(packet && sponsors.packetUrl) packet.setAttribute('href', sponsors.packetUrl);
