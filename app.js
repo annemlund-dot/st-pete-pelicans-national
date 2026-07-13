@@ -20,7 +20,7 @@ function renderTeamMeta(team){
   all('[data-instagram]').forEach(e=>e.href = team.instagramUrl || '#');
   all('[data-facebook]').forEach(e=>e.href = team.facebookUrl || '#');
 
-  const contact = `<strong>${esc(team.contactName)}</strong> &mdash; ${esc(team.name)}<br>
+  const contact = `<strong>${esc(team.name)}</strong><br>
     <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>${team.mailingAddress?`<br>${esc(team.mailingAddress)}`:''}`;
   all('[data-contact]').forEach(e=>e.innerHTML = contact);
   all('[data-footer-contact]').forEach(e=>e.innerHTML =
