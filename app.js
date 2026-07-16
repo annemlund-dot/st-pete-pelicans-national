@@ -129,10 +129,10 @@ function renderSponsors(sponsors){
 
   const tax = $('[data-taxbox]');
   if(tax) tax.innerHTML = `<strong style="color:var(--ink)">Tax-deductible giving:</strong>
-    The St. Pete Pelicans National is a tax-exempt 501(c)(3) organization (EIN 42-3364995)
-    through the group exemption of our fiscal sponsor, Parent Booster USA. To the extent allowed
-    by law, your contribution may be tax-deductible, and a donation receipt will be provided.
-    Please consult your tax advisor regarding your specific situation.`;
+    Contributions are tax-deductible through our fiscal sponsor, Parent Booster USA, a 501(c)(3)
+    organization. You'll receive a donation receipt from Parent Booster USA showing their EIN. To
+    the extent allowed by law, your contribution may be tax-deductible; please consult your tax
+    advisor regarding your specific situation.`;
 }
 
 /* close mobile menu on link tap */
