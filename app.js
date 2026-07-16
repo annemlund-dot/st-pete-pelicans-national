@@ -130,8 +130,8 @@ function renderSponsors(sponsors){
   const tax = $('[data-taxbox]');
   if(tax) tax.innerHTML = `<strong style="color:var(--ink)">Tax-deductible giving:</strong>
     Contributions are tax-deductible through our fiscal sponsor, Parent Booster USA, a 501(c)(3)
-    organization. You'll receive a donation receipt from Parent Booster USA showing their EIN. To
-    the extent allowed by law, your contribution may be tax-deductible; please consult your tax
+    organization (EIN 30-0281785). You'll receive a donation receipt for your records. To the
+    extent allowed by law, your contribution may be tax-deductible; please consult your tax
     advisor regarding your specific situation.`;
 }
 
