@@ -82,6 +82,30 @@
     ]
   },
   "currentSponsors": [
-    { "name": "Your Business Here", "tier": "Championship Partner", "url": "" }
+    {
+      "name": "World Electric Supply",
+      "tier": "The Triple",
+      "featured": true,
+      "url": "https://www.worldelectricsupply.com",
+      "logo": "assets/sponsors/world-electric-supply.png"
+    },
+    {
+      "name": "Bananas Records",
+      "tier": "Team Sponsor",
+      "url": "https://bananasrecords.com",
+      "logo": "assets/sponsors/bananas-records.gif"
+    },
+    {
+      "name": "Vertical Ventures",
+      "tier": "Team Sponsor",
+      "url": "https://verticalventures.com",
+      "logo": "assets/sponsors/vertical-ventures.png"
+    },
+    {
+      "name": "The Body Electric Yoga Company",
+      "tier": "Team Sponsor",
+      "url": "https://www.thebodyelectricyoga.com",
+      "logo": "assets/sponsors/the-body-electric.webp"
+    }
   ]
 }

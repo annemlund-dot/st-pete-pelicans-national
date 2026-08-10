@@ -5,7 +5,7 @@
    elements exist on the page.
    =========================================================================== */
 
-async function loadJSON(p){ const r = await fetch(p); if(!r.ok) throw new Error('load '+p); return r.json(); }
+async function loadJSON(p){ const r = await fetch(p, {cache:'no-cache'}); if(!r.ok) throw new Error('load '+p); return r.json(); }
 function $(s){ return document.querySelector(s); }
 function all(s){ return Array.from(document.querySelectorAll(s)); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -19,6 +19,9 @@ function renderTeamMeta(team){
   all('[data-sponsor-link]').forEach(e=>e.href = team.sponsorUrl || '#');
   all('[data-instagram]').forEach(e=>e.href = team.instagramUrl || '#');
   all('[data-facebook]').forEach(e=>e.href = team.facebookUrl || '#');
+  all('[data-youtube]').forEach(e=>{
+    if(team.youtubeUrl) e.href = team.youtubeUrl; else e.style.display = 'none';
+  });
 
   const contact = `<strong>${esc(team.name)}</strong><br>
     <a href="mailto:${esc(team.contactEmail)}">${esc(team.contactEmail)}</a>${team.mailingAddress?`<br>${esc(team.mailingAddress)}`:''}`;
@@ -102,6 +105,41 @@ function renderRoster(roster){
     </div>`).join('');
 }
 
+/* ---- sponsor wall (sponsor page + homepage strip) ---- */
+function sponsorCard(s, big){
+  const inner = s.logo
+    ? `<img src="${esc(s.logo)}" alt="${esc(s.name)} logo" loading="lazy">`
+    : `<span class="sw-name">${esc(s.name)}</span>`;
+  const body = `<span class="sw-logo">${inner}</span>${s.logo?`<span class="sw-label">${esc(s.name)}</span>`:''}`;
+  return s.url
+    ? `<a class="sw-card${big?' big':''}" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${body}</a>`
+    : `<div class="sw-card${big?' big':''}">${body}</div>`;
+}
+function renderSponsorWall(sponsors){
+  const wall = $('[data-sponsor-wall]');
+  const strip = $('[data-sponsor-strip]');
+  const list = (sponsors && sponsors.currentSponsors || []).filter(s=>s && s.name && s.name !== 'Your Business Here');
+  if(!list.length){
+    if(wall) wall.closest('section').style.display = 'none';
+    if(strip) strip.closest('section').style.display = 'none';
+    return;
+  }
+  const featured = list.filter(s=>s.featured);
+  const rest = list.filter(s=>!s.featured);
+  if(wall){
+    wall.innerHTML =
+      (featured.length ? `
+        <div class="sw-tier-label">${esc(featured[0].tier || 'Featured Sponsor')}</div>
+        <div class="sw-row sw-featured">${featured.map(s=>sponsorCard(s,true)).join('')}</div>` : '') +
+      (rest.length ? `
+        <div class="sw-tier-label">Team Sponsors</div>
+        <div class="sw-row">${rest.map(s=>sponsorCard(s,false)).join('')}</div>` : '');
+  }
+  if(strip){
+    strip.innerHTML = list.map(s=>sponsorCard(s, !!s.featured)).join('');
+  }
+}
+
 /* ---- sponsor page ---- */
 function renderSponsors(sponsors){
   const t = $('[data-tiers]'); if(!t) return; // not the sponsor page
@@ -155,7 +193,7 @@ document.addEventListener('click', e=>{
     renderGallery(photos);
     wireSignup(team);
     if(roster) renderRoster(roster);
-    if(sponsors) renderSponsors(sponsors);
+    if(sponsors){ renderSponsors(sponsors); renderSponsorWall(sponsors); }
   }catch(err){
     console.error(err);
   }

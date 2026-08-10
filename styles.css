@@ -215,3 +215,32 @@ h1,h2,h3,.display{
   .gallery{grid-template-columns:1fr;}
   .foot-grid{grid-template-columns:1fr;}
 }
+
+/* ---- sponsor wall ---- */
+.sponsor-wall{max-width:960px; margin:0 auto;}
+.sw-tier-label{
+  font-family:'Oswald','Arial Narrow',sans-serif; font-weight:600; text-transform:uppercase;
+  letter-spacing:2px; font-size:14px; color:var(--muted); text-align:center; margin:34px 0 18px;
+}
+.sw-tier-label:first-child{margin-top:0;}
+.sw-row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px;}
+.sw-card{
+  background:transparent; border:0; border-radius:12px;
+  padding:22px 26px 16px; width:240px; text-decoration:none; color:var(--ink-2);
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  transition:transform .18s ease;
+}
+.sw-card:hover{transform:translateY(-3px);}
+.sw-card.big{width:340px; padding:30px 34px 20px;}
+.sw-logo{height:110px; width:100%; display:flex; align-items:center; justify-content:center;}
+.sw-card.big .sw-logo{height:140px;}
+.sw-logo img{max-height:100%; max-width:100%; width:auto; object-fit:contain;}
+.sw-name{
+  font-family:'Anton','Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px;
+  font-size:24px; color:var(--ink); text-align:center; line-height:1.15;
+}
+.sw-label{font-size:14px; color:var(--muted); text-align:center;}
+.sponsor-strip{display:flex; flex-wrap:wrap; justify-content:center; gap:22px;}
+@media (max-width:560px){
+  .sw-card,.sw-card.big{width:100%; max-width:340px;}
+}
